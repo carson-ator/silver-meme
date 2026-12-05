@@ -1,0 +1,19 @@
+{
+ "v": "2026.12.05.6",
+ "notes": [
+  "Downloaded copies of the game now tell you when a new version is out and can download it in one tap",
+  "Big visual upgrade: glow and bloom, sunset sky, glossy car paint, reflective floor, soft shadows, polished menus and HUD (Garage > Glow & polish and Shadows can turn them off for speed)",
+  "Removed the email sign-up (it was not needed)",
+  "In-game messages from the creator (shown in the Updates panel)",
+  "Leaderboard now has Rating and Most wins tabs and shows your position",
+  "Cleaner pause screen: Resume first, camera settings tucked away",
+  "Online screen reworded; Esc now closes any open panel",
+  "Auto-update: the game now updates itself and tells you when a new version is out",
+  "Ranked online matchmaking (1v1, 2v2, 3v3) with Elo ratings, a leaderboard and a live players-online counter",
+  "While you wait for a match you practise in free play; if nobody is found, bots fill the match",
+  "Chat: T for all chat, Y for team chat",
+  "Game modes: Heatseeker, Rumble, Moon Ball, Beach Ball, Chaos and more are now real modes",
+  "Shuffling music with 6 original tracks (M to toggle, ] for next song)",
+  "Jump and flip bursts, plus a Keyboard control preset (Shift boost, J jump, H drift, K power-up)"
+ ]
+}

@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Rocket Ball admin</title>
+<style>body{font-family:system-ui,sans-serif;background:#050b1c;color:#fff;max-width:620px;margin:0 auto;padding:18px}h1{font-style:italic}input,textarea{width:100%;box-sizing:border-box;font:16px inherit;padding:9px;margin:4px 0;background:#0b1d52;color:#fff;border:2px solid #2f6bff88;border-radius:8px}button{font:700 16px inherit;padding:10px 16px;margin:4px 4px 4px 0;background:#ff8a1e;border:0;border-radius:8px;color:#fff;cursor:pointer}.card{background:#0b1230;border:1px solid #2f6bff55;border-radius:10px;padding:12px 14px;margin:14px 0}small{opacity:.7}#out{white-space:pre-wrap;font-size:14px}</style></head><body>
+<h1>ROCKET BALL ADMIN</h1>
+<div class="card"><b>Admin key</b><br><small>The ADMIN_KEY secret you set in Cloudflare. Stays in this tab only.</small>
+<input id="key" type="password" placeholder="admin key" autocomplete="off"><div id="out"></div></div>
+<div class="card"><b>In-game message</b><br><small>Pops up for every player the next time they open the game (300 characters max).</small>
+<textarea id="ptext" rows="3" maxlength="300" placeholder="New mode this weekend!"></textarea><button id="post">Post message</button></div>
+<script>
+const $=id=>document.getElementById(id);
+$('post').onclick=async()=>{const r=await fetch('/api/admin/post',{method:'POST',headers:{'x-admin-key':$('key').value,'content-type':'application/json'},body:JSON.stringify({text:$('ptext').value})}).then(r=>r.json()).catch(()=>({error:'Could not reach the server.'}));
+ $('out').textContent=r.ok?'Posted!':(r.error||'Failed');if(r.ok)$('ptext').value=''};
+</script></body></html>
