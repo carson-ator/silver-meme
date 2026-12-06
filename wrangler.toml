@@ -28,3 +28,6 @@ new_sqlite_classes = ["Room"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Lobby", "Ranks"]
+
+[triggers]
+crons = ["0 13 * * *"]

@@ -1,19 +1,21 @@
 {
- "v": "2026.12.05.6",
+ "v": "2026.12.06.6",
  "notes": [
-  "Downloaded copies of the game now tell you when a new version is out and can download it in one tap",
-  "Big visual upgrade: glow and bloom, sunset sky, glossy car paint, reflective floor, soft shadows, polished menus and HUD (Garage > Glow & polish and Shadows can turn them off for speed)",
-  "Removed the email sign-up (it was not needed)",
-  "In-game messages from the creator (shown in the Updates panel)",
-  "Leaderboard now has Rating and Most wins tabs and shows your position",
-  "Cleaner pause screen: Resume first, camera settings tucked away",
-  "Online screen reworded; Esc now closes any open panel",
-  "Auto-update: the game now updates itself and tells you when a new version is out",
-  "Ranked online matchmaking (1v1, 2v2, 3v3) with Elo ratings, a leaderboard and a live players-online counter",
-  "While you wait for a match you practise in free play; if nobody is found, bots fill the match",
-  "Chat: T for all chat, Y for team chat",
-  "Game modes: Heatseeker, Rumble, Moon Ball, Beach Ball, Chaos and more are now real modes",
-  "Shuffling music with 6 original tracks (M to toggle, ] for next song)",
-  "Jump and flip bursts, plus a Keyboard control preset (Shift boost, J jump, H drift, K power-up)"
+  "Garage: live car preview, wheel colours and glow, 10 boost colours + 4 boost styles, 6 goal explosions + colours, and name tags over other players",
+  "Randomized training: Striker, Aerial and Saves at Easy, Medium and Hard with a new ball speed, spot and angle every shot",
+  "New Trickshot mode (low gravity, unlimited flips) and flip resets: hit the ball with your wheels to get your flip back",
+  "Admin panel: banner colours, maintenance mode, player tools, message history, stats",
+  "Online: the ball now reacts instantly for the guest (local ball prediction, host still decides goals)",
+  "New name: Check Engine League, with an intro animation (by claudeglazer) and the SRSS badge",
+  "New home screen: menu on the right, banner on top, rank card on the left; Settings page replaces the loose options",
+  "Play vs Bots: pick the game mode, then 1v1 / 2v2 / 3v3. Play Online: pick mode and size, with prompts to join other modes' queues",
+  "Accounts (username + email) and a Bronze to Mechanic ranking ladder; leaderboard is now most wins with names",
+  "Forfeit button (counts as a loss online); reset shortcuts only work in Free Play and Training",
+  "New Volleyball mode (online and bots); Heatseeker now serves the ball like the real game",
+  "Real field markings from the supplied map pieces; goal explosions and car reset fixed in Free Play",
+  "Ball spin now matches how it rolls; online lag for the orange team fixed with client prediction",
+  "Bot Lab: machine-learning trainer for the bots (Home > Bot Lab)",
+  "Lobby music: 5 new songs play on the menu (Settings > Lobby music)",
+  "Downloaded copies now update themselves from the server"
  ]
 }

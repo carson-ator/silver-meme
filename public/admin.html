@@ -1,12 +1,92 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Rocket Ball admin</title>
-<style>body{font-family:system-ui,sans-serif;background:#050b1c;color:#fff;max-width:620px;margin:0 auto;padding:18px}h1{font-style:italic}input,textarea{width:100%;box-sizing:border-box;font:16px inherit;padding:9px;margin:4px 0;background:#0b1d52;color:#fff;border:2px solid #2f6bff88;border-radius:8px}button{font:700 16px inherit;padding:10px 16px;margin:4px 4px 4px 0;background:#ff8a1e;border:0;border-radius:8px;color:#fff;cursor:pointer}.card{background:#0b1230;border:1px solid #2f6bff55;border-radius:10px;padding:12px 14px;margin:14px 0}small{opacity:.7}#out{white-space:pre-wrap;font-size:14px}</style></head><body>
-<h1>ROCKET BALL ADMIN</h1>
-<div class="card"><b>Admin key</b><br><small>The ADMIN_KEY secret you set in Cloudflare. Stays in this tab only.</small>
-<input id="key" type="password" placeholder="admin key" autocomplete="off"><div id="out"></div></div>
-<div class="card"><b>In-game message</b><br><small>Pops up for every player the next time they open the game (300 characters max).</small>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Check Engine League admin</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#050b1c;color:#fff;max-width:760px;margin:0 auto;padding:16px}
+h1{font-style:italic;margin:0 0 10px;font-size:22px}h2{margin:0 0 6px;font-size:16px;color:#ffb066}
+.card{background:#0e1a3a;border:1px solid #2a3c70;border-radius:10px;padding:14px;margin:12px 0}
+small{color:#9db0d8}input,textarea,select{width:100%;font:15px inherit;padding:9px;margin:6px 0;border-radius:7px;border:1px solid #3a4f8a;background:#081028;color:#fff}
+button{font:700 14px inherit;padding:9px 14px;margin:4px 6px 4px 0;border:0;border-radius:7px;background:#ff8a1e;color:#111;cursor:pointer}
+button.alt{background:#2a3c70;color:#fff}button.bad{background:#d63a3a;color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{background:#16254d;color:#cfe}.tabs button.on{background:#ff8a1e;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stat{background:#081028;border-radius:8px;padding:10px;text-align:center}.stat b{display:block;font-size:24px;color:#ffb066}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #223463;text-align:left}
+#toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#1fbf6a;color:#031;padding:9px 18px;border-radius:20px;font-weight:700;display:none}
+#prev{margin:8px 0;padding:7px;text-align:center;font-style:italic;font-weight:900;border-radius:4px}
+.c-orange{background:#ff8a1e}.c-blue{background:#2f6bff}.c-green{background:#1fbf6a}.c-red{background:#ff3b3b}.c-purple{background:#9b4dff}.c-gray{background:#556070}
+</style></head><body>
+<h1>CHECK ENGINE LEAGUE &mdash; ADMIN</h1>
+<div class="card" id="login"><h2>Admin key</h2><small>The ADMIN_KEY secret you set in Cloudflare. Stays in this tab only.</small>
+<input id="key" type="password" placeholder="admin key" autocomplete="off"><button id="go">Sign in</button> <small id="out"></small></div>
+<div id="panel" style="display:none">
+<div class="tabs" id="tabs"><button data-t="t1" class="on">Dashboard</button><button data-t="t2">Banner</button><button data-t="t3">Messages</button><button data-t="t4">Players</button><button data-t="t5">Server</button></div>
+
+<div class="tab" id="t1"><div class="card"><h2>Live numbers</h2><div class="grid" id="stats"></div><small id="tiers"></small></div></div>
+
+<div class="tab" id="t2" style="display:none">
+<div class="card"><h2>Home page banner</h2><small>The strip at the top of the home page (140 characters). Empty hides it.</small>
+<input id="bn" maxlength="140" placeholder="Welcome to Check Engine League!">
+<select id="bc"><option value="orange">Orange</option><option value="blue">Blue</option><option value="green">Green</option><option value="red">Red (warning)</option><option value="purple">Purple</option><option value="gray">Gray</option></select>
+<div id="prev" class="c-orange"></div>
+<button id="bset">Save banner</button><button id="bclear" class="alt">Clear</button></div>
+<div class="card"><h2>Write it with Gemini</h2><small id="gst"></small><br><small>You review the line before it goes live. Needs a GEMINI_API_KEY secret.</small>
+<textarea id="gp" rows="2">Write a short hype line welcoming students to Check Engine League, a car soccer game.</textarea>
+<button id="ggen">Write a draft</button><button id="guse" class="alt" style="display:none">Use as banner</button><div id="gout"></div>
+<hr style="opacity:.2"><label><input type="checkbox" id="gauto" style="width:auto"> Let Gemini rewrite the banner every day</label><br><button id="gsave" class="alt">Save auto setting</button></div></div>
+
+<div class="tab" id="t3" style="display:none">
+<div class="card"><h2>Pop-up message</h2><small>Shows once to every player (300 characters).</small>
 <textarea id="ptext" rows="3" maxlength="300" placeholder="New mode this weekend!"></textarea><button id="post">Post message</button></div>
+<div class="card"><h2>Recent messages</h2><div id="news"></div></div></div>
+
+<div class="tab" id="t4" style="display:none">
+<div class="card"><h2>Find players</h2><input id="pq" placeholder="Search by name (empty = most active)"><button id="psearch">Search</button><div id="plist" style="overflow-x:auto"></div>
+<small>Hide removes someone from the leaderboard. Reset clears their wins, losses and rating.</small></div></div>
+
+<div class="tab" id="t5" style="display:none">
+<div class="card"><h2>Maintenance mode</h2><small>Pauses online play for everyone (party, matchmaking). Offline modes keep working. Empty = online is open.</small>
+<input id="mt" maxlength="160" placeholder="Back at 4pm, updating the game!"><button id="mset">Turn on / update</button><button id="moff" class="alt">Turn off</button></div>
+<div class="card"><h2>Season reset</h2><small>Sets EVERY player back to 800 rating with 0 wins and 0 losses. Cannot be undone.</small>
+<input id="wc" placeholder="Type WIPE to confirm"><button id="wipe" class="bad">Reset all stats</button></div></div>
+</div>
+<div id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);
-$('post').onclick=async()=>{const r=await fetch('/api/admin/post',{method:'POST',headers:{'x-admin-key':$('key').value,'content-type':'application/json'},body:JSON.stringify({text:$('ptext').value})}).then(r=>r.json()).catch(()=>({error:'Could not reach the server.'}));
- $('out').textContent=r.ok?'Posted!':(r.error||'Failed');if(r.ok)$('ptext').value=''};
+const $=id=>document.getElementById(id);let draft='';
+const api=(p,b)=>fetch('/api/admin/'+p,{method:b?'POST':'GET',headers:{'x-admin-key':$('key').value,'content-type':'application/json'},body:b?JSON.stringify(b):undefined}).then(r=>r.json()).catch(()=>({error:'Could not reach the server.'}));
+const esc=t=>String(t).replace(/[<>&"']/g,'');
+function say(j,ok){const t=$('toast');t.textContent=j&&j.ok?ok:((j&&j.error)||'Failed');t.style.background=j&&j.ok?'#1fbf6a':'#d63a3a';t.style.color=j&&j.ok?'#031':'#fff';t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tab').forEach(t=>t.style.display=t.id===b.dataset.t?'block':'none');if(b.dataset.t==='t3')loadNews();if(b.dataset.t==='t4')players();});
+function prev(){$('prev').textContent=$('bn').value||'(banner hidden)';$('prev').className='c-'+$('bc').value;}
+$('bn').oninput=prev;$('bc').onchange=prev;
+async function load(){const j=await api('state');if(j.error){$('out').textContent=j.error;$('panel').style.display='none';return}
+ $('out').textContent='';$('panel').style.display='block';$('login').style.display='none';
+ $('bn').value=(j.banner&&j.banner.text)||'';$('bc').value=(j.banner&&j.banner.color)||'orange';prev();
+ $('mt').value=(j.cfg&&j.cfg.maint)||'';
+ $('gst').textContent=j.gemini?'(Gemini key found)':'(no Gemini key set yet)';
+ if(j.auto){$('gauto').checked=!!j.auto.on;if(j.auto.prompt)$('gp').value=j.auto.prompt}
+ try{sessionStorage.setItem('k',$('key').value)}catch(e){}stats();}
+async function stats(){const s=await api('stats');if(s.error)return;
+ const T=[['Players',s.players],['Ranked',s.ranked],['Accounts',s.accounts],['Matches',s.matches],['Today',s.matchesToday],['Forfeits',s.forfeits],['Hidden',s.hidden]];
+ $('stats').innerHTML=T.map(x=>'<div class="stat"><b>'+x[1]+'</b>'+x[0]+'</div>').join('');
+ $('tiers').textContent='Ranks: '+(Object.entries(s.tiers||{}).map(x=>x[0]+' '+x[1]).join(' · ')||'nobody ranked yet');}
+async function loadNews(){const L=await api('news');if(!Array.isArray(L))return;
+ $('news').innerHTML=L.length?'<table>'+L.map(n=>'<tr><td>'+new Date(n.t).toLocaleString()+'</td><td>'+esc(n.text)+'</td><td><button class="bad" data-t="'+n.t+'">Delete</button></td></tr>').join('')+'</table>':'<small>No messages yet.</small>';
+ $('news').querySelectorAll('button').forEach(b=>b.onclick=async()=>{say(await api('news/del',{t:+b.dataset.t}),'Deleted');loadNews();});}
+async function players(){const L=await api('players?q='+encodeURIComponent($('pq').value));if(!Array.isArray(L))return;
+ $('plist').innerHTML=L.length?'<table><tr><th>Name</th><th>Rating</th><th>W</th><th>L</th><th></th></tr>'+L.map(p=>'<tr><td>'+esc(p.n)+(p.acct?' ✔':'')+(p.hide?' <small>(hidden)</small>':'')+'</td><td>'+p.e+'</td><td>'+p.w+'</td><td>'+p.l+'</td><td style="white-space:nowrap"><button class="alt" data-a="'+(p.hide?'unhide':'hide')+'" data-i="'+p.id+'">'+(p.hide?'Show':'Hide')+'</button><button class="alt" data-a="elo" data-i="'+p.id+'">Rating</button><button class="alt" data-a="rename" data-i="'+p.id+'">Rename</button><button class="bad" data-a="reset" data-i="'+p.id+'">Reset</button></td></tr>').join('')+'</table>':'<small>No players found.</small>';
+ $('plist').querySelectorAll('button').forEach(b=>b.onclick=async()=>{let v;const a=b.dataset.a;
+  if(a==='elo'){v=prompt('New rating (100-3000):');if(v===null)return;}
+  if(a==='rename'){v=prompt('New name (14 characters max):');if(v===null)return;}
+  if(a==='reset'&&!confirm('Reset this player\'s stats?'))return;
+  say(await api('player',{id:b.dataset.i,action:a,value:v}),'Done');players();stats();});}
+$('go').onclick=load;$('key').onkeydown=e=>{if(e.key==='Enter')load();};
+$('bset').onclick=async()=>say(await api('banner',{text:$('bn').value,color:$('bc').value}),'Banner saved');
+$('bclear').onclick=async()=>{$('bn').value='';prev();say(await api('banner',{text:'',color:$('bc').value}),'Banner cleared');};
+$('ggen').onclick=async()=>{$('gout').textContent='Thinking…';const j=await api('gen',{prompt:$('gp').value});if(j.ok){draft=j.text;$('gout').textContent='Draft: '+draft;$('guse').style.display='inline-block';}else $('gout').textContent=j.error||'Failed';};
+$('guse').onclick=async()=>{$('bn').value=draft;prev();say(await api('banner',{text:draft,color:$('bc').value}),'Banner is live');};
+$('gsave').onclick=async()=>say(await api('auto',{on:$('gauto').checked,prompt:$('gp').value}),'Auto setting saved');
+$('post').onclick=async()=>{const j=await api('post',{text:$('ptext').value});say(j,'Posted');if(j.ok){$('ptext').value='';loadNews();}};
+$('psearch').onclick=players;$('pq').onkeydown=e=>{if(e.key==='Enter')players();};
+$('mset').onclick=async()=>say(await api('maint',{text:$('mt').value}),'Maintenance updated');
+$('moff').onclick=async()=>{$('mt').value='';say(await api('maint',{text:''}),'Online play is open');};
+$('wipe').onclick=async()=>{const j=await api('wipe',{confirm:$('wc').value});say(j,'All stats reset ('+(j.reset||0)+' players)');if(j.ok){$('wc').value='';stats();}};
+try{const k=sessionStorage.getItem('k');if(k){$('key').value=k;load()}}catch(e){}
 </script></body></html>
